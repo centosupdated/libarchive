@@ -2,12 +2,20 @@
 
 Name:           libarchive
 Version:        3.3.2
-Release:        3%{?dist}
+Release:        7%{?dist}
 Summary:        A library for handling streaming archive formats
 
 License:        BSD
 URL:            http://www.libarchive.org/
 Source0:        http://www.libarchive.org/downloads/%{name}-%{version}.tar.gz
+
+Patch0:        libarchive-3.1.2-CVE-2017-14503.patch
+Patch1:        libarchive-3.1.2-CVE-2019-1000019.patch
+Patch2:        libarchive-3.1.2-CVE-2019-1000020.patch
+Patch3:        libarchive-3.3.2-CVE-2018-1000878.patch
+Patch4:        libarchive-3.3.2-CVE-2018-1000877.patch
+Patch5:        fix-use-after-free-in-delayed-newc.patch
+Patch6:        fix-few-obvious-resource-leaks-covscan.patch
 
 BuildRequires:  gcc
 BuildRequires:  bison
@@ -211,6 +219,22 @@ run_testsuite
 
 
 %changelog
+* Mon May 27 2019 Ondrej Dubaj <odubaj@redhat.com> - 3.3.2-7
+- fix use-after-free in delayed newc link processing (#1602575)
+- fix a few obvious resource leaks and strcpy() misuses (#1602575)
+
+* Tue Apr 30 2019 Ondrej Dubaj <odubaj@redhat.com> - 3.3.2-6
+- fixed use after free in RAR decoder (#1700752)
+- fixed double free in RAR decoder (#1700753)
+
+* Tue Apr 02 2019 Ondrej Dubaj <odubaj@redhat.com> - 3.3.2-5
+- release bump due to gating (#1680768)
+
+* Fri Feb 22 2019 Pavel Raiskup <praiskup@redhat.com> - 3.3.2-4
+- fix out-of-bounds read within lha_read_data_none() (CVE-2017-14503)
+- fix crash on crafted 7zip archives (CVE-2019-1000019)
+- fix infinite loop in ISO9660 (CVE-2019-1000020)
+
 * Wed Jul 18 2018 Pavel Raiskup <praiskup@redhat.com> - 3.3.2-3
 - drop use of %%ldconfig_scriptlets
 
