@@ -1,15 +1,14 @@
 %bcond_without check
 
 Name:           libarchive
-Version:        3.3.2
-Release:        9%{?dist}
+Version:        3.3.3
+Release:        1%{?dist}
 Summary:        A library for handling streaming archive formats
 
 License:        BSD
 URL:            http://www.libarchive.org/
 Source0:        http://www.libarchive.org/downloads/%{name}-%{version}.tar.gz
 
-Patch0:        libarchive-3.1.2-CVE-2017-14503.patch
 Patch1:        libarchive-3.1.2-CVE-2019-1000019.patch
 Patch2:        libarchive-3.1.2-CVE-2019-1000020.patch
 Patch3:        libarchive-3.3.2-CVE-2018-1000878.patch
@@ -18,6 +17,10 @@ Patch5:        fix-use-after-free-in-delayed-newc.patch
 Patch6:        fix-few-obvious-resource-leaks-covscan.patch
 Patch7:        libarchive-3.3.2-CVE-2019-18408.patch
 Patch8:        libarchive-3.3.2-CVE-2019-19221.patch
+# upstream reference
+# https://github.com/libarchive/libarchive/commit/aaacc8762fd8ced8823350edd8ce2e46b565582b#diff-bc144884a8e634e16f247e0588a266ee
+Patch9:        libarchive-3.3.3-fixed-zstd_test.patch
+
 
 BuildRequires:  gcc
 BuildRequires:  bison
@@ -33,6 +36,7 @@ BuildRequires:  openssl-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  lz4-devel
 BuildRequires:  automake
+BuildRequires:  libzstd-devel
 
 
 %description
@@ -221,6 +225,9 @@ run_testsuite
 
 
 %changelog
+* Thu Apr 30 2020 Ondrej Dubaj <odubaj@redhat.com> - 3.3.3-1
+- Rebase to version 3.3.3
+
 * Tue Mar 24 2020 Ondrej Dubaj <odubaj@redhat.com> - 3.3.2-9
 - Fix out-of-bounds read (CVE-2019-19221) (#1803967)
 
