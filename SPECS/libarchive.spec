@@ -1,16 +1,16 @@
 %bcond_without check
 
 Name:           libarchive
-Version:        3.5.1
-Release:        7%{?dist}
+Version:        3.5.2
+Release:        1%{?dist}
 Summary:        A library for handling streaming archive formats
 
 License:        BSD
 URL:            https://www.libarchive.org/
 Source0:        https://libarchive.org/downloads/%{name}-%{version}.tar.gz
 
-Patch0:         libarchive-3.5.1-fix-covscan-rhel-9.patch
 Patch1:         openssl3-rmd160failure.patch
+Patch2:         libarchive-3.5.2-symlink-fix.patch
 
 BuildRequires:  automake
 BuildRequires:  bison
@@ -214,6 +214,10 @@ run_testsuite
 
 
 %changelog
+* Mon Aug 23 2021 Ondrej Dubaj <odubaj@redhat.com> - 3.5.2-1
+- Rebased to version 3.5.2 (#1996634)
+- Fixed symlink handling
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.5.1-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
