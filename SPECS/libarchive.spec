@@ -2,7 +2,7 @@
 
 Name:           libarchive
 Version:        3.3.3
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        A library for handling streaming archive formats
 
 License:        BSD
@@ -20,6 +20,9 @@ Patch8:        libarchive-3.3.2-CVE-2019-19221.patch
 # upstream reference
 # https://github.com/libarchive/libarchive/commit/aaacc8762fd8ced8823350edd8ce2e46b565582b#diff-bc144884a8e634e16f247e0588a266ee
 Patch9:        libarchive-3.3.3-fixed-zstd_test.patch
+Patch10:       libarchive-3.3.3-CVE-2021-23177.patch
+Patch11:       libarchive-3.3.3-CVE-2021-31566.patch
+
 
 
 BuildRequires:  gcc
@@ -37,6 +40,7 @@ BuildRequires:  libxml2-devel
 BuildRequires:  lz4-devel
 BuildRequires:  automake
 BuildRequires:  libzstd-devel
+BuildRequires:  libtool
 
 
 %description
@@ -85,6 +89,7 @@ standard output.
 
 %prep
 %autosetup -p1
+bash build/autogen.sh
 
 
 %build
@@ -225,6 +230,12 @@ run_testsuite
 
 
 %changelog
+* Tue Dec 21 2021 Matej Mužila <mmuzila@redhat.com> - 3.3.3-3
+- Do not follow symlinks when processing the fixup list (CVE-2021-31566)
+
+* Mon Dec 20 2021 Matej Mužila <mmuzila@redhat.com> - 3.3.3-2
+- Fix handling of symbolic link ACLs (CVE-2021-23177)
+
 * Thu Apr 30 2020 Ondrej Dubaj <odubaj@redhat.com> - 3.3.3-1
 - Rebase to version 3.3.3
 
