@@ -2,7 +2,7 @@
 
 Name:           libarchive
 Version:        3.3.3
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A library for handling streaming archive formats
 
 License:        BSD
@@ -22,6 +22,8 @@ Patch8:        libarchive-3.3.2-CVE-2019-19221.patch
 Patch9:        libarchive-3.3.3-fixed-zstd_test.patch
 Patch10:       libarchive-3.3.3-CVE-2021-23177.patch
 Patch11:       libarchive-3.3.3-CVE-2021-31566.patch
+# Source: https://github.com/libarchive/libarchive/commit/b1b501161013296d19dfe9acb84a341c8a1755b9
+Patch12:	%{name}-3.3.3-Fix-size-filed-in-pax-header.patch
 
 
 
@@ -230,6 +232,9 @@ run_testsuite
 
 
 %changelog
+* Tue Jul 12 2022 Lukas Javorsky <ljavorsk@redhat.com> - 3.3.3-4
+- Resolves: #2037839
+
 * Tue Dec 21 2021 Matej Mužila <mmuzila@redhat.com> - 3.3.3-3
 - Do not follow symlinks when processing the fixup list (CVE-2021-31566)
 
